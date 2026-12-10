@@ -158,14 +158,14 @@ public class Codegen implements CodeVisitor
                 if (const12(p.right))     { base = p.left;  k = p.right; }
                 else if (const12(p.left)) { base = p.right; k = p.left;  }
 
-                if (base != null && isFP(base))          // MEM(fp + k)
+                if (base != null && isFP(base))         
                 {
                     Temp src = n.src.accept(this);
                     emit(new OPER(fmt("sw", "`s0", val(k) + "+" + framesize() + "(`s1)"),
                                   null, L(src, RiscvFrame.sp()), null));
                     return;
                 }
-                if (base != null)                        // MEM(e + k)
+                if (base != null)                      
                 {
                     Temp b = base.accept(this);
                     Temp src = n.src.accept(this);
@@ -174,7 +174,7 @@ public class Codegen implements CodeVisitor
                     return;
                 }
             }
-            Temp b = addr.accept(this);                  // MEM(e)
+            Temp b = addr.accept(this);                 
             Temp src = n.src.accept(this);
             emit(new OPER(fmt("sw", "`s0", "(`s1)"), null, L(src, b), null));
         }
@@ -197,7 +197,7 @@ public class Codegen implements CodeVisitor
 
     public Temp visit(TEMP n)
     {
-        if (n.temp == frame.FP())                        // virtual fp
+        if (n.temp == frame.FP())                        
         {
             Temp d = new Temp();
             emit(new OPER(fmt("addi", "`d0", "`s0", framesize()),
@@ -230,7 +230,7 @@ public class Codegen implements CodeVisitor
     public Temp visit(MEM n)
     {
         Exp a = n.exp;
-        Temp d = new Temp();                             // result first
+        Temp d = new Temp();                            
 
         if (a instanceof BINOP && ((BINOP) a).binop == BINOP.PLUS)
         {
@@ -239,20 +239,20 @@ public class Codegen implements CodeVisitor
             if (const12(p.right))     { base = p.left;  k = p.right; }
             else if (const12(p.left)) { base = p.right; k = p.left;  }
 
-            if (base != null && isFP(base))              // MEM(fp + k)
+            if (base != null && isFP(base))               
             {
                 emit(new OPER(fmt("lw", "`d0", val(k) + "+" + framesize() + "(`s0)"),
                               L(d), L(RiscvFrame.sp()), null));
                 return d;
             }
-            if (base != null)                            // MEM(e + k)
+            if (base != null)                           
             {
                 Temp b = base.accept(this);
                 emit(new OPER(fmt("lw", "`d0", val(k) + "(`s0)"), L(d), L(b), null));
                 return d;
             }
         }
-        Temp b = a.accept(this);                         // MEM(e)
+        Temp b = a.accept(this);                        
         emit(new OPER(fmt("lw", "`d0", "(`s0)"), L(d), L(b), null));
         return d;
     }
@@ -282,7 +282,7 @@ public class Codegen implements CodeVisitor
             return rrr("mul", l, r);
         }
 
-        case BINOP.DIV:                                  // reference: always div
+        case BINOP.DIV:                                
             return rrr("div", l, r);
 
         case BINOP.AND:
